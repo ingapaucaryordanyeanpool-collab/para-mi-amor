@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Brenda 🌹</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Dancing+Script:wght@700&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <audio id="musica" loop>
+        <source src="cancion.mp3.mpeg" type="audio/mpeg">
+    </audio>
+
+    <div id="fondo-campo"></div>
+    <div id="lluvia-elementos"></div>
+
+    <header class="hero">
+        <div class="contenido-hero">
+            <div class="adorno">✨🌹✨</div>
+            <h1>Brenda</h1>
+            <p class="subtitulo">Tu sencillez es mi paz...</p>
+            
+            <div class="contenedor-boton">
+                <button class="btn-inicio" onclick="iniciarExperiencia()">
+                    <span>💌</span> Ver Carta
+                </button>
+            </div>
+        </div>
+        <div class="scroll-indicador">Desliza para ver nuestra historia ↓</div>
+    </header>
+
+    <main id="historia" class="oculto">
+        <div id="contenedor-capitulos"></div>
+
+        <section class="capitulo carta-especial">
+            <div class="contenido-carta">
+                <div class="adorno-carta">🕰️❤️</div>
+                <h2>A través del tiempo</h2>
+                <p>
+                    Mi amor, mirando todo esto, me doy cuenta de que nuestra historia no es perfecta, es <strong>real</strong>.
+                    Hemos pasado años construyendo esto, y aunque han habido tormentas, siempre sale el sol.
+                </p>
+                <p class="resaltado">
+                    Cada problema solo nos hizo más fuertes. Somos tú y yo, un equipo indestructible.
+                </p>
+            </div>
+        </section>
+
+        <section class="capitulo final">
+            <div class="carta-final">
+                <div class="icono-chihuahua">🐕💕</div>
+                <h2>Mi Promesa</h2>
+                <p>
+                    Te amo con la lealtad de este pequeño guardián y la inmensidad del cielo en el campo.
+                    <br><br>
+                    Gracias por ser mi lugar seguro.
+                </p>
+                <p class="firma">Siempre tuyo,<br>Yordan 🌹</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

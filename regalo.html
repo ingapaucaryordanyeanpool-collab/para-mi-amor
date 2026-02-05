@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi Brenda - Por Yordan</title>
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --secondary: #ffb3c1;
+            --bg: #fff0f3;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg);
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Corazones animados de fondo */
+        .heart {
+            position: absolute;
+            color: var(--primary);
+            font-size: 20px;
+            user-select: none;
+            animation: float 5s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Tarjeta con Neumorfismo */
+        .card {
+            background: white;
+            padding: 3rem;
+            border-radius: 30px;
+            box-shadow: 20px 20px 60px #d9cbd0, -20px -20px 60px #ffffff;
+            text-align: center;
+            z-index: 10;
+            max-width: 400px;
+            position: relative;
+        }
+
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 5px solid var(--secondary);
+            margin-bottom: 1rem;
+            object-fit: cover;
+        }
+
+        h1 { color: var(--primary); margin-bottom: 0.5rem; }
+        p { color: #594d5b; line-height: 1.6; }
+
+        .btn-love {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.4s;
+            margin-top: 1.5rem;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        .btn-love:hover {
+            transform: scale(1.05) translateY(-3px);
+            background: #ff758f;
+        }
+
+        /* Modal secreto */
+        #secret-message {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 77, 109, 0.9);
+            color: white;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 100;
+            padding: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div style="font-size: 50px;">💝</div> 
+        <h1>Para: Brenda</h1>
+        <p id="typed-text">Eres la razón por la que cada línea de mi vida tiene sentido...</p>
+        <button class="btn-love" onclick="showSecret()">Toca mi corazón</button>
+    </div>
+
+    <div id="secret-message">
+        <h2 style="font-size: 3rem;">Te amo, Brenda</h2>
+        <p style="font-size: 1.2rem;">Eres lo más bonito que me ha pasado en Lima y en la vida.</p>
+        <button class="btn-love" style="background: white; color: var(--primary);" onclick="closeSecret()">Cerrar</button>
+    </div>
+
+    <script>
+        // Generador de corazones flotantes
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+        setInterval(createHeart, 300);
+
+        function showSecret() {
+            document.getElementById('secret-message').style.display = 'flex';
+        }
+
+        function closeSecret() {
+            document.getElementById('secret-message').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
